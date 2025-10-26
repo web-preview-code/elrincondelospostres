@@ -1,0 +1,182 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+	margin: 0;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: #222;
+	background: #fff;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	line-height: 1.45;
+	padding: 18px;
+}
+
+/* Contenedor principal para centrar contenido */
+.site {
+	max-width: 1024px;
+	margin: 0 auto;
+	padding: 0 12px;
+}
+
+/* Cabecera: logo circular y título grande en rosa */
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding-bottom: 8px;
+	border-bottom: 4px solid #f6c6dd; /* línea rosa suave */
+}
+.site-header .logo {
+	width: 78px;
+	height: 78px;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 6px solid #ffd8ea;
+	background: #fff;
+	flex: 0 0 78px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.site-header .logo img { width: 100%; height: 100%; object-fit: cover; display:block; }
+.site-header .site-title {
+	color: #ff69a8; /* rosa fuerte */
+	font-weight: 800;
+	font-size: 44px;
+	letter-spacing: 0.5px;
+	margin: 0;
+	flex: 1 1 auto;
+	text-align: center;
+}
+
+/* Imagen principal (hero) centrada */
+.hero {
+	display: flex;
+	justify-content: center;
+	margin: 22px 0;
+}
+.hero img {
+	width: min(520px, 100%);
+	border-radius: 6px;
+	box-shadow: 0 10px 30px rgba(16,16,16,0.12);
+	display: block;
+}
+
+/* Navigation inside header (optional links at right) */
+.main-nav ul { list-style: none; display:flex; gap:18px; align-items:center; margin:0; padding:0; }
+.main-nav a { color: #333; text-decoration: none; font-weight:700; }
+
+/* Banner intro */
+.center .section-title { font-size: 28px; color: #ff6aa6; margin: 10px 0; }
+.center p { color: #d65b94; max-width:900px; margin: 6px auto 18px; line-height:1.5; }
+
+/* Section headings styled like the image with pink divider */
+.section-title { display:block; font-size: 22px; color: #ff4f96; margin: 8px 0 12px; padding-bottom: 8px; border-bottom: 3px solid #f6c6dd; }
+
+/* Recipe grid for homepage */
+.recipe-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 18px;
+	margin-top: 12px;
+}
+.recipe-grid article { background: transparent; text-align: center; }
+.recipe-grid img { width: 100%; height: 140px; object-fit: cover; border-radius: 4px; }
+.recipe-grid h3 { margin-top: 8px; font-size: 18px; color:#111; text-transform: lowercase; font-weight:800; }
+
+/* Make header taller and give subtle bottom border like the example */
+.site-header {
+	padding: 18px 12px;
+	align-items: center;
+	border-bottom: 6px solid #f6c6dd;
+	background: #fff;
+}
+
+/* Logo sizing for the top only */
+.site-header .logo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 6px solid #ffd8ea; }
+.site-header .logo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+@media (max-width: 760px) {
+	.site-header { flex-direction: column; gap:8px; }
+	.main-nav ul { justify-content:center; }
+	.site-header .logo { width:72px; height:72px; }
+	.section-title { font-size:18px; }
+}
+
+/* Layout de dos columnas para ingredientes y preparación */
+.recipe-body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 36px;
+	align-items: start;
+	margin-top: 4px;
+}
+
+.section {
+	padding: 6px 6px;
+}
+.section-title {
+	font-size: 20px;
+	font-weight: 700;
+	margin-bottom: 10px;
+	color: #111;
+}
+
+/* Estilo para la columna derecha: separación vertical rosa */
+.recipe-body .preparacion {
+	padding-left: 22px;
+	border-left: 4px solid #f6c6dd;
+}
+
+/* Listas y pasos */
+.ingredients ul,
+.preparacion ol {
+	margin: 6px 0 0 18px;
+	padding: 0;
+}
+.ingredients li { margin: 8px 0; color: #333; }
+.preparacion li { margin: 8px 0; color: #333; }
+.preparacion ol { counter-reset: step; }
+.preparacion ol li {
+	margin-bottom: 10px;
+}
+.preparacion ol li::marker { color: #ff69a8; font-weight:700; }
+
+/* Detalles tipográficos e íconos de lista */
+ul { list-style: disc; }
+ol { list-style: decimal; }
+li { line-height: 1.28; }
+
+/* Pequeños estilos estéticos */
+.highlight {
+	color: #ff3b92;
+	font-weight: 700;
+}
+
+/* Footer/spacer */
+.spacer { height: 18px; }
+
+/* Responsive: pasar a una columna en pantallas pequeñas */
+@media (max-width: 840px) {
+	.site-header { flex-direction: column; text-align: center; gap: 10px; }
+	.site-header .site-title { font-size: 36px; }
+	.recipe-body { grid-template-columns: 1fr; }
+	.recipe-body .preparacion { border-left: none; padding-left: 0; }
+	.hero img { width: 100%; max-width: 700px; }
+}
+
+/* Impresión: conservar estructura legible */
+@media print {
+	body { background: #fff; color: #000; }
+	.site-header { border-bottom: 1px solid #bbb; }
+	.hero img { box-shadow: none; }
+}
+
+/* Helpers: centrar bloques pequeños */
+.center { text-align: center; }
+
+/* Lista de contactos en el footer: apariencia de texto (no enlaces) */
+.contacts { list-style: none; padding: 0; margin: 8px 0 0; display: inline-block; text-align: left; }
+.contacts li { color: #6b6b6b; margin: 6px 0; font-weight: 600; }
+.contacts li::marker { content: ''; }
+
